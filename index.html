@@ -79,6 +79,7 @@
   <p class="os">Windows · macOS · Linux</p>
   <div class="cta">
     <a class="button primary" href="#setup">Get started</a>
+    <a class="button" href="/docs/">Docs</a>
     <a class="button" href="https://github.com/shoji-labs">GitHub</a>
   </div>
 </header>
@@ -178,27 +179,28 @@ claude -AttachTerminal    <span class="c"># a coding agent sharing your pwsh ses
 wmux attach -t work</pre></div>
 
 <h2 id="platforms">Every repository, every platform</h2>
+<p class="note">Each name opens the repository's <a href="/docs/">documentation</a>, with a page per command.</p>
 <table>
   <thead><tr><th>Repository</th><th>What it does</th><th class="os">Windows</th><th class="os">macOS</th><th class="os">Linux</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://github.com/shoji-labs/wmux">wmux</a></td><td>Detachable sessions, windows and panes with tmux's keys. Built on ConPTY or a Unix PTY.</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/VTree">VTree</a></td><td>XTreeGold-style file manager for every PowerShell drive</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/ShojiTty">ShojiTty</a></td><td>.NET console UI framework: surfaces, controls, PTY, themes, windows</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrTmux">PwrTmux</a></td><td>Makes <code>wmux run</code> return objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrSvg">PwrSvg</a></td><td>SVG to PNG, and to Sixel in the terminal</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrAgent">PwrAgent</a></td><td>Claude Code, Codex, Copilot and more, sharing a persistent pwsh session</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrCortex">PwrCortex</a></td><td>LLM agent and swarm engine whose results are .NET objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrGit">PwrGit</a></td><td>Git queries and PR threads as lean objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrSqlite">PwrSqlite</a></td><td>A SQLite database as a PowerShell drive</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrArchive">PwrArchive</a></td><td>zip, tar and gz mounted as read-only drives</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrSearch">PwrSearch</a></td><td>Fast directory search and <code>go</code> navigation</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrOnePass">PwrOnePass</a></td><td>1Password references, installs the <code>op</code> CLI via winget, Homebrew, apt or dnf</td><td class="y">✓</td><td class="y">✓¹</td><td class="y">✓¹</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrSudo">PwrSudo</a></td><td><code>sudo</code> for PowerShell: gsudo on Windows, native sudo elsewhere</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrHass">PwrHass</a></td><td>Home Assistant states and service calls</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrUnifi">PwrUnifi</a></td><td>UniFi Network and Protect</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrPrusa">PwrPrusa</a></td><td>PrusaLink printer status, jobs and uploads</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrImmich">PwrImmich</a></td><td>Immich search mapped to the original files</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td><a href="https://github.com/shoji-labs/PwrBuild">PwrBuild</a></td><td>Build and error navigation for Visual Studio C++ and .NET projects</td><td class="y">✓</td><td class="p">–</td><td class="p">WSL²</td></tr>
+    <tr><td><a href="/docs/wmux/">wmux</a></td><td>Detachable sessions, windows and panes with tmux's keys. Built on ConPTY or a Unix PTY.</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/vtree/">VTree</a></td><td>XTreeGold-style file manager for every PowerShell drive</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/shojitty/">ShojiTty</a></td><td>.NET console UI framework: surfaces, controls, PTY, themes, windows</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrtmux/">PwrTmux</a></td><td>Makes <code>wmux run</code> return objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrsvg/">PwrSvg</a></td><td>SVG to PNG, and to Sixel in the terminal</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwragent/">PwrAgent</a></td><td>Claude Code, Codex, Copilot and more, sharing a persistent pwsh session</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrcortex/">PwrCortex</a></td><td>LLM agent and swarm engine whose results are .NET objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrgit/">PwrGit</a></td><td>Git queries and PR threads as lean objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrsqlite/">PwrSqlite</a></td><td>A SQLite database as a PowerShell drive</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrarchive/">PwrArchive</a></td><td>zip, tar and gz mounted as read-only drives</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrsearch/">PwrSearch</a></td><td>Fast directory search and <code>go</code> navigation</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwronepass/">PwrOnePass</a></td><td>1Password references, installs the <code>op</code> CLI via winget, Homebrew, apt or dnf</td><td class="y">✓</td><td class="y">✓¹</td><td class="y">✓¹</td></tr>
+    <tr><td><a href="/docs/pwrsudo/">PwrSudo</a></td><td><code>sudo</code> for PowerShell: gsudo on Windows, native sudo elsewhere</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrhass/">PwrHass</a></td><td>Home Assistant states and service calls</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrunifi/">PwrUnifi</a></td><td>UniFi Network and Protect</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrprusa/">PwrPrusa</a></td><td>PrusaLink printer status, jobs and uploads</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrimmich/">PwrImmich</a></td><td>Immich search mapped to the original files</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="/docs/pwrbuild/">PwrBuild</a></td><td>Build and error navigation for Visual Studio C++ and .NET projects</td><td class="y">✓</td><td class="p">–</td><td class="p">WSL²</td></tr>
   </tbody>
 </table>
 <p class="note">¹ The encrypted on-disk cache uses DPAPI, so it's Windows-only. The in-session cache works everywhere.<br>

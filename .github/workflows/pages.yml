@@ -1,0 +1,53 @@
+name: Pages
+
+# Builds the site with a /docs/ section per repository and deploys it.
+# Daily, so a module release shows up within a day; a repository can also
+# send a repository_dispatch of type "docs" right after it publishes.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [docs]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PowerShell 7.6 or later
+        # The site's own installer, from this checkout; it does nothing when the runner's pwsh is recent enough.
+        run: |
+          SHOJI_SKIP="wmux modules" sh install.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pwsh -NoProfile -File tools/Build-Docs.ps1 -ModuleSource Fetch -OutputPath _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
