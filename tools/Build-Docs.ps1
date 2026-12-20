@@ -109,8 +109,10 @@ function Get-ModuleSourcePath($Entry) {
     }
     $modules = Join-Path $workPath 'modules'
     New-Item -ItemType Directory -Force -Path $modules | Out-Null
+    # Save-PSResource also saves the RequiredModules, side by side in the same folder.
     Save-PSResource -Name $Entry.Module -Repository PSGallery -Path $modules -TrustRepository -Quiet
-    $manifest = Get-ChildItem (Join-Path $modules $Entry.Module) -Recurse -Filter "$($Entry.Module).psd1" | Select-Object -First 1
+    $manifest = Get-ChildItem (Join-Path $modules $Entry.Module) -Recurse -Filter "$($Entry.Module).psd1" |
+        Sort-Object { $_.FullName.Length } | Select-Object -First 1
     return $manifest.FullName
 }
 
@@ -118,8 +120,21 @@ function Get-ModuleHelp($Entry) {
     $source = Get-ModuleSourcePath $Entry
     $pwsh = Join-Path $PSHOME 'pwsh'
     if ($IsWindows) { $pwsh += '.exe' }
-    $json = & $pwsh -NoLogo -NoProfile -NonInteractive -File $exportScript -Module $source 2>$null
-    if ($LASTEXITCODE -ne 0 -or -not $json) { throw "could not read the help of $($Entry.Module)" }
+    # Saved modules sit in a private folder; put it on PSModulePath so RequiredModules resolve.
+    $savedModules = Join-Path $workPath 'modules'
+    $previousPath = $env:PSModulePath
+    $env:PSModulePath = $savedModules + [System.IO.Path]::PathSeparator + $env:PSModulePath
+    $errorFile = Join-Path $workPath "$($Entry.Module)-errors.txt"
+    try {
+        $json = & $pwsh -NoLogo -NoProfile -NonInteractive -File $exportScript -Module $source 2>$errorFile
+    } finally {
+        $env:PSModulePath = $previousPath
+    }
+    if ($LASTEXITCODE -ne 0 -or -not $json) {
+        $reason = (Get-Content $errorFile -ErrorAction SilentlyContinue | Where-Object { $_.Trim() } |
+            ForEach-Object { $_ -replace '\x1b\[[0-9;]*m', '' } | Select-Object -Last 6) -join ' '
+        throw "could not read the help of $($Entry.Module): $reason"
+    }
     ($json -join "`n") | ConvertFrom-Json -Depth 8
 }
 
