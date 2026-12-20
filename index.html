@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoji Labs: persistent terminal sessions, a file-manager prompt and coding agents on Windows, macOS and Linux</title>
+<meta name="description" content="Quick setup for Shoji Labs on Windows, macOS and Linux: PowerShell 7, wmux, VTree and PwrAgent with one copy-and-paste line.">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --dim: #8b949e;
+    --accent: #58d1c9; --accent2: #a78bfa; --ok: #3fb950; --warn: #d29922;
+    --mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 20px 80px; }
+  a { color: var(--accent); }
+  h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 12px; }
+  h1 span { color: var(--accent); }
+  h2 { margin: 56px 0 12px; font-size: 1.5rem; }
+  .lede { color: var(--dim); font-size: 1.15rem; max-width: 720px; }
+  .myths { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 28px 0 8px; }
+  .myth { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .myth b { display: block; color: var(--accent2); font-family: var(--mono); font-size: .9rem; margin-bottom: 4px; }
+  .myth s { color: var(--dim); }
+  .tabs { display: flex; gap: 6px; margin-top: 18px; border-bottom: 1px solid var(--line); }
+  .tab { background: none; border: 1px solid transparent; border-bottom: none; color: var(--dim);
+         padding: 10px 18px; font: inherit; cursor: pointer; border-radius: 8px 8px 0 0; }
+  .tab[aria-selected="true"] { color: var(--text); background: var(--panel); border-color: var(--line); margin-bottom: -1px; }
+  .pane { display: none; background: var(--panel); border: 1px solid var(--line); border-top: none;
+          border-radius: 0 0 10px 10px; padding: 20px; }
+  .pane.active { display: block; }
+  .label { color: var(--dim); font-size: .9rem; margin: 14px 0 6px; }
+  .label:first-child { margin-top: 0; }
+  .code { position: relative; background: #010409; border: 1px solid var(--line); border-radius: 8px; }
+  .code pre { margin: 0; padding: 14px 92px 14px 16px; overflow-x: auto; font: .92rem/1.55 var(--mono); }
+  .code.hero pre { font-size: 1.02rem; color: var(--accent); }
+  .code .c { color: var(--dim); }
+  .copy { position: absolute; top: 8px; right: 8px; background: var(--line); color: var(--text); border: 0;
+          border-radius: 6px; padding: 6px 12px; font: .85rem var(--mono); cursor: pointer; }
+  .copy:hover { background: #484f58; }
+  .copy.done { background: var(--ok); color: #000; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: var(--accent); }
+  ul.small { color: var(--dim); font-size: .95rem; margin: 10px 0 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; }
+  td.y { color: var(--ok); text-align: center; white-space: nowrap; }
+  td.p { color: var(--warn); text-align: center; white-space: nowrap; }
+  th.os { text-align: center; }
+  .note { color: var(--dim); font-size: .9rem; }
+  footer { margin-top: 64px; color: var(--dim); font-size: .9rem; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Terminal sessions that survive, a prompt that is a file manager, coding agents that share your shell.<br><span>Same commands on Windows, macOS and Linux.</span></h1>
+<p class="lede">
+  Shoji Labs is a set of tools for the terminal: wmux keeps sessions alive across closed windows and
+  dropped SSH connections, VTree turns the prompt into a file manager, and PwrAgent runs Claude Code,
+  Codex or Copilot in the same PowerShell session you're using. Each tool returns objects, not text,
+  and installs with one line.
+</p>
+
+<div class="myths">
+  <div class="myth"><b><s>"PowerShell is Windows-only"</s></b>
+    PowerShell 7 is open source, built on .NET, and ships for macOS and Linux (x64 and arm64).
+    It's the same shell, with the same modules, on every OS.</div>
+  <div class="myth"><b><s>"wmux is tmux for Windows"</s></b>
+    The <i>w</i> is where it started, not a limit. wmux ships native builds for Windows, macOS and
+    Linux, uses ConPTY or a Unix PTY, and takes tmux's keys and config.</div>
+  <div class="myth"><b><s>"Console UI means Windows console"</s></b>
+    ShojiTty, the framework under VTree and wmux, has no Windows-only API. Platform code lives in
+    matching <code>windows/</code> and <code>unix/</code> halves.</div>
+</div>
+
+<h2 id="setup">Quick setup</h2>
+<p class="note">One line installs PowerShell 7.6+, wmux, and the VTree, PwrAgent, PwrTmux and PwrSvg modules.
+  It installs only for the current user. On macOS and Linux it doesn't need sudo.
+  Read the script first if you like: <a href="install.sh">install.sh</a> · <a href="install.ps1">install.ps1</a>.</p>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-os="windows" aria-selected="false">Windows</button>
+  <button class="tab" role="tab" data-os="macos" aria-selected="false">macOS</button>
+  <button class="tab" role="tab" data-os="linux" aria-selected="false">Linux</button>
+</div>
+
+<section class="pane" data-os="windows" role="tabpanel">
+  <div class="label">In any PowerShell window (Windows PowerShell 5.1 is fine):</div>
+  <div class="code hero"><pre>irm https://shoji-labs.github.io/install.ps1 | iex</pre></div>
+  <details>
+    <summary>Or step by step</summary>
+    <div class="label">Install PowerShell 7 from the <a href="https://apps.microsoft.com/detail/9mz1snwt0n5d">Microsoft Store</a>, then wmux, with winget:</div>
+    <div class="code"><pre>winget install --id 9MZ1SNWT0N5D --source msstore
+winget install --id HomeOps.wmux -e</pre></div>
+    <div class="label">Then, in a new <code>pwsh</code> window:</div>
+    <div class="code"><pre>Install-PSResource PwrVTree, PwrAgent, PwrTmux, PwrSvg -TrustRepository</pre></div>
+  </details>
+  <ul class="small">
+    <li>wmux also installs as <code>tmux.exe</code>, so tools written for tmux just work.</li>
+    <li>Dry run: <code>&amp; ([scriptblock]::Create((irm https://shoji-labs.github.io/install.ps1))) -DryRun</code></li>
+  </ul>
+</section>
+
+<section class="pane" data-os="macos" role="tabpanel">
+  <div class="label">In Terminal or iTerm (Apple silicon and Intel):</div>
+  <div class="code hero"><pre>curl -fsSL https://shoji-labs.github.io/install.sh | sh</pre></div>
+  <details>
+    <summary>Or step by step</summary>
+    <div class="label">Install PowerShell 7 with Homebrew:</div>
+    <div class="code"><pre>brew install --cask powershell</pre></div>
+    <div class="label">Install wmux from the <a href="https://github.com/shoji-labs/wmux/releases/latest">latest release</a> (macos-arm64 or macos-x64):</div>
+    <div class="code"><pre>tar -xzf wmux-*-macos-arm64.tar.gz -C ~/.local/share
+ln -sf ~/.local/share/wmux-*-macos-arm64/wmux ~/.local/bin/wmux
+xattr -dr com.apple.quarantine ~/.local/share/wmux-*-macos-arm64</pre></div>
+    <div class="label">Then:</div>
+    <div class="code"><pre>pwsh -c 'Install-PSResource PwrVTree, PwrAgent, PwrTmux, PwrSvg -TrustRepository'</pre></div>
+  </details>
+  <ul class="small">
+    <li>Needs <a href="https://brew.sh">Homebrew</a>, which installs and updates PowerShell.</li>
+    <li>Already have pwsh? <code>irm https://shoji-labs.github.io/install.ps1 | iex</code> does the same thing.</li>
+    <li>Dry run: <code>curl -fsSL https://shoji-labs.github.io/install.sh | sh -s -- --dry-run</code></li>
+  </ul>
+</section>
+
+<section class="pane" data-os="linux" role="tabpanel">
+  <div class="label">In any shell (x64 and arm64, including WSL):</div>
+  <div class="code hero"><pre>curl -fsSL https://shoji-labs.github.io/install.sh | sh</pre></div>
+  <details>
+    <summary>Or step by step</summary>
+    <div class="label">Install PowerShell 7 with your package manager (<a href="https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux">all distributions</a>), for example:</div>
+    <div class="code"><pre>sudo snap install powershell --classic</pre></div>
+    <div class="label">Install wmux from the <a href="https://github.com/shoji-labs/wmux/releases/latest">latest release</a> (linux-x64 or linux-arm64):</div>
+    <div class="code"><pre>tar -xzf wmux-*-linux-x64.tar.gz -C ~/.local/share
+ln -sf ~/.local/share/wmux-*-linux-x64/wmux ~/.local/bin/wmux</pre></div>
+    <div class="label">Then:</div>
+    <div class="code"><pre>pwsh -c 'Install-PSResource PwrVTree, PwrAgent, PwrTmux, PwrSvg -TrustRepository'</pre></div>
+  </details>
+  <ul class="small">
+    <li>Already have pwsh? <code>irm https://shoji-labs.github.io/install.ps1 | iex</code> does the same thing.</li>
+    <li>The prebuilt wmux needs glibc 2.39 or later (Ubuntu 24.04, Debian 13, Fedora 40). On older systems the script skips it and points you to the <a href="https://github.com/shoji-labs/wmux#from-source">source build</a>.</li>
+    <li>Dry run: <code>curl -fsSL https://shoji-labs.github.io/install.sh | sh -s -- --dry-run</code></li>
+  </ul>
+</section>
+
+<h2>Then, on any of them</h2>
+<div class="code"><pre>pwsh
+wmux new -s work          <span class="c"># a session that outlives the window and a dropped SSH connection</span>
+vtree                     <span class="c"># the prompt becomes an XTreeGold-style file manager; x opens a real prompt</span>
+claude -AttachTerminal    <span class="c"># a coding agent sharing your pwsh session, in a split pane</span>
+<span class="c"># Ctrl-B d detaches. Later, from anywhere:</span>
+wmux attach -t work</pre></div>
+
+<h2 id="platforms">Every repository, every platform</h2>
+<table>
+  <thead><tr><th>Repository</th><th>What it does</th><th class="os">Windows</th><th class="os">macOS</th><th class="os">Linux</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://github.com/shoji-labs/wmux">wmux</a></td><td>Detachable sessions, windows and panes with tmux's keys. Built on ConPTY or a Unix PTY.</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/VTree">VTree</a></td><td>XTreeGold-style file manager for every PowerShell drive</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/ShojiTty">ShojiTty</a></td><td>.NET console UI framework: surfaces, controls, PTY, themes, windows</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrTmux">PwrTmux</a></td><td>Makes <code>wmux run</code> return objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrSvg">PwrSvg</a></td><td>SVG to PNG, and to Sixel in the terminal</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrAgent">PwrAgent</a></td><td>Claude Code, Codex, Copilot and more, sharing a persistent pwsh session</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrCortex">PwrCortex</a></td><td>LLM agent and swarm engine whose results are .NET objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrGit">PwrGit</a></td><td>Git queries and PR threads as lean objects</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrSqlite">PwrSqlite</a></td><td>A SQLite database as a PowerShell drive</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrArchive">PwrArchive</a></td><td>zip, tar and gz mounted as read-only drives</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrSearch">PwrSearch</a></td><td>Fast directory search and <code>go</code> navigation</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrOnePass">PwrOnePass</a></td><td>1Password references, installs the <code>op</code> CLI via winget, Homebrew, apt or dnf</td><td class="y">✓</td><td class="y">✓¹</td><td class="y">✓¹</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrSudo">PwrSudo</a></td><td><code>sudo</code> for PowerShell: gsudo on Windows, native sudo elsewhere</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrHass">PwrHass</a></td><td>Home Assistant states and service calls</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrUnifi">PwrUnifi</a></td><td>UniFi Network and Protect</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrPrusa">PwrPrusa</a></td><td>PrusaLink printer status, jobs and uploads</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrImmich">PwrImmich</a></td><td>Immich search mapped to the original files</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td><a href="https://github.com/shoji-labs/PwrBuild">PwrBuild</a></td><td>Build and error navigation for Visual Studio C++ and .NET projects</td><td class="y">✓</td><td class="p">–</td><td class="p">WSL²</td></tr>
+  </tbody>
+</table>
+<p class="note">¹ The encrypted on-disk cache uses DPAPI, so it's Windows-only. The in-session cache works everywhere.<br>
+² PwrBuild drives the Visual Studio toolchain. From WSL it bridges to the Windows side.</p>
+
+<footer>MIT licensed · PowerShell 7.6+ · <a href="https://github.com/shoji-labs">github.com/shoji-labs</a></footer>
+</main>
+
+<script>
+  // Pick the visitor's OS tab; any tab can still be chosen by hand.
+  const guessOs = () => {
+    const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
+    if (/mac|iphone|ipad/i.test(ua)) return 'macos';
+    if (/linux|x11|cros|android/i.test(ua)) return 'linux';
+    return 'windows';
+  };
+  const select = os => {
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.os === os));
+    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.dataset.os === os));
+    history.replaceState(null, '', '#' + os);
+  };
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => select(t.dataset.os)));
+  const fromHash = location.hash.slice(1);
+  select(['windows', 'macos', 'linux'].includes(fromHash) ? fromHash : guessOs());
+
+  // A copy button on every code block; comments are left out of what is copied.
+  document.querySelectorAll('.code').forEach(block => {
+    const button = document.createElement('button');
+    button.className = 'copy'; button.textContent = 'Copy';
+    button.addEventListener('click', async () => {
+      const pre = block.querySelector('pre').cloneNode(true);
+      pre.querySelectorAll('.c').forEach(c => c.remove());
+      const text = pre.textContent.split('\n').map(l => l.replace(/\s+$/, '')).filter(Boolean).join('\n');
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied'; button.classList.add('done');
+      setTimeout(() => { button.textContent = 'Copy'; button.classList.remove('done'); }, 1600);
+    });
+    block.appendChild(button);
+  });
+</script>
+</body>
+</html>
