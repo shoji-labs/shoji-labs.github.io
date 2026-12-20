@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shoji Labs: persistent terminal sessions, a file-manager prompt and coding agents on Windows, macOS and Linux</title>
+<title>Shoji Labs: a terminal workbench for any OS</title>
 <meta name="description" content="Quick setup for Shoji Labs on Windows, macOS and Linux: PowerShell 7, wmux, VTree and PwrAgent with one copy-and-paste line.">
 <style>
   :root {
@@ -16,8 +16,21 @@
          font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 960px; margin: 0 auto; padding: 48px 20px 80px; }
   a { color: var(--accent); }
-  h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 12px; }
-  h1 span { color: var(--accent); }
+  .hero { text-align: center; padding: 40px 0 36px; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1; margin: 0; letter-spacing: -.03em;
+             background: linear-gradient(90deg, var(--accent), var(--accent2));
+             -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { font-size: clamp(1.3rem, 3.2vw, 1.9rem); margin: 16px 0 18px; font-weight: 600; }
+  .pillars { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
+  .pillars span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px;
+                  color: var(--dim); font-size: .95rem; }
+  .os { color: var(--dim); font-family: var(--mono); font-size: .9rem; margin: 18px 0 0; }
+  .cta { display: flex; gap: 12px; justify-content: center; margin-top: 26px; }
+  .button { padding: 10px 26px; border-radius: 8px; border: 1px solid var(--line); color: var(--text);
+            text-decoration: none; font-weight: 600; }
+  .button.primary { background: var(--accent); color: #04121a; border-color: var(--accent); }
+  .button:hover { filter: brightness(1.15); }
+  .lede { margin: 0 auto; text-align: center; }
   h2 { margin: 56px 0 12px; font-size: 1.5rem; }
   .lede { color: var(--dim); font-size: 1.15rem; max-width: 720px; }
   .myths { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 28px 0 8px; }
@@ -57,12 +70,22 @@
 <body>
 <main>
 
-<h1>Terminal sessions that survive, a prompt that is a file manager, coding agents that share your shell.<br><span>Same commands on Windows, macOS and Linux.</span></h1>
+<header class="hero">
+  <h1>Shoji Labs</h1>
+  <p class="tagline">A terminal workbench for any OS.</p>
+  <p class="pillars">
+    <span>Sessions that survive</span><span>A prompt that's a file manager</span><span>Agents that share your shell</span>
+  </p>
+  <p class="os">Windows · macOS · Linux</p>
+  <div class="cta">
+    <a class="button primary" href="#setup">Get started</a>
+    <a class="button" href="https://github.com/shoji-labs">GitHub</a>
+  </div>
+</header>
 <p class="lede">
-  Shoji Labs is a set of tools for the terminal: wmux keeps sessions alive across closed windows and
-  dropped SSH connections, VTree turns the prompt into a file manager, and PwrAgent runs Claude Code,
-  Codex or Copilot in the same PowerShell session you're using. Each tool returns objects, not text,
-  and installs with one line.
+  wmux keeps sessions alive across closed windows and dropped SSH connections, VTree turns the prompt
+  into a file manager, and PwrAgent runs Claude Code, Codex or Copilot in the same PowerShell session
+  you're using. Each tool returns objects, not text, and installs with one line.
 </p>
 
 <div class="myths">
